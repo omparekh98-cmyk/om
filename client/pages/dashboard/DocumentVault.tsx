@@ -1147,7 +1147,7 @@ const DocumentVault: React.FC = () => {
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
               <TabsTrigger value="documents">Documents ({filteredDocuments.length})</TabsTrigger>
               <TabsTrigger value="folders">Folders ({folders.length})</TabsTrigger>
               <TabsTrigger value="activity">Activity ({activities.length})</TabsTrigger>
