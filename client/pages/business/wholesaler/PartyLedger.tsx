@@ -255,7 +255,7 @@ const PartyLedger: React.FC = () => {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="parties" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
               <TabsTrigger value="parties">Party List</TabsTrigger>
               <TabsTrigger value="ledger">Ledger Entries</TabsTrigger>
               <TabsTrigger value="aging">Aging Analysis</TabsTrigger>
