@@ -230,7 +230,7 @@ export default function UpgradeToPremium() {
             <CardTitle className="text-xl text-center">Plan Comparison</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto scrollbar-thin">
               <table className="w-full">
                 <thead>
                   <tr className="border-b">

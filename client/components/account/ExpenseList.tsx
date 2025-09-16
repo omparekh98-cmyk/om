@@ -24,7 +24,7 @@ export default function ExpenseList() {
       {filtered.length === 0 ? (
         <div className="text-sm text-gray-500 py-4">No expenses recorded yet.</div>
       ) : (
-        <div className="overflow-x-auto border rounded">
+        <div className="overflow-x-auto scrollbar-thin border rounded">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50">

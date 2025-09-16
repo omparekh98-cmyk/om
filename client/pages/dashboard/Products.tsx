@@ -213,7 +213,7 @@ export default function Products() {
           </div>
 
           {/* Products Table */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto scrollbar-thin">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200">

@@ -759,7 +759,7 @@ export default function InventoryEnhanced() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex gap-2 overflow-x-auto pb-2">
+            <div className="flex gap-2 overflow-x-auto scrollbar-thin pb-2">
               {recentItems.slice(0, 5).map(id => {
                 const product = products.find(p => p.id === id);
                 if (!product) return null;

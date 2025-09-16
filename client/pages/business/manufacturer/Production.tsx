@@ -125,7 +125,7 @@ export default function ProductionPage() {
               <div className="md:col-span-2 mt-4 border rounded p-3">
                 <div className="font-medium mb-2">Recipe Breakdown</div>
                 <div className="text-sm text-gray-600 mb-2">Product: {(products||[]).find(p=>p.id===selectedRecipe.productId)?.name || selectedRecipe.productId}</div>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto scrollbar-thin">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-gray-50">
@@ -172,7 +172,7 @@ export default function ProductionPage() {
           {(plans || []).length === 0 ? (
             <div className="text-sm text-gray-500">No plans yet.</div>
           ) : (
-            <div className="overflow-x-auto border rounded">
+            <div className="overflow-x-auto scrollbar-thin border rounded">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-gray-50">
