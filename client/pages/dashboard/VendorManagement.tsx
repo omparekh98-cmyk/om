@@ -961,7 +961,7 @@ const VendorManagement: React.FC = () => {
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-2 gap-2">
               <TabsTrigger value="vendors">Vendors ({vendors.length})</TabsTrigger>
               <TabsTrigger value="orders">Orders ({orders.length})</TabsTrigger>
             </TabsList>
