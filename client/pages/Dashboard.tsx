@@ -548,7 +548,7 @@ export default function Dashboard() {
               <div className="mb-8">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Manufacturing</h2>
                 <Tabs defaultValue="production" className="w-full">
-                  <TabsList className="grid grid-cols-2 w-full">
+                  <TabsList className="grid grid-cols-2 w-full gap-2">
                     <TabsTrigger value="production">Production</TabsTrigger>
                     <TabsTrigger value="recipe">Recipe</TabsTrigger>
                   </TabsList>
