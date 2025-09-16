@@ -72,6 +72,7 @@ import AccountPage from "./pages/dashboard/Account"
 import UpgradeToPremium from "./pages/UpgradeToPremium"
 import StaffRequests from "./pages/StaffRequests"
 import NotificationBell from "./components/NotificationBell"
+import FloatingBackButton from "@/components/FloatingBackButton"
 
 const queryClient = new QueryClient()
 
@@ -1304,6 +1305,7 @@ const App = () => (
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <FloatingBackButton />
       </BrowserRouter>
       <ToastContainer />
       <Toaster />
