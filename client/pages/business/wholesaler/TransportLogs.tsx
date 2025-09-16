@@ -427,7 +427,7 @@ const TransportLogs: React.FC = () => {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="logs" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
               <TabsTrigger value="logs">Transport Logs</TabsTrigger>
               <TabsTrigger value="vehicles">Vehicles</TabsTrigger>
               <TabsTrigger value="routes">Routes</TabsTrigger>
