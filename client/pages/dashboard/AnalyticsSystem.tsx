@@ -166,7 +166,7 @@ const AnalyticsSystem: React.FC = () => {
 
   if (!permissions.hasPermission('view_basic_analytics')) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen bg-gray-50 py-8 pb-20">
         <div className="max-w-7xl mx-auto px-4">
           <Card className="text-center p-8">
             <CardContent>
@@ -184,7 +184,7 @@ const AnalyticsSystem: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen bg-gray-50 py-8 pb-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="animate-pulse space-y-6">
             <div className="h-8 bg-gray-200 rounded w-1/4"></div>
@@ -201,7 +201,7 @@ const AnalyticsSystem: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-gray-50 py-8 pb-20">
       <div className="max-w-7xl mx-auto px-4">
         <div className="mb-6">
           <BackButton />
@@ -228,11 +228,11 @@ const AnalyticsSystem: React.FC = () => {
 
         {data && (
           <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="sales">Sales</TabsTrigger>
-              <TabsTrigger value="customers">Customers</TabsTrigger>
-              <TabsTrigger value="staff">Staff</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-2">
+              <TabsTrigger className="w-full" value="overview">Overview</TabsTrigger>
+              <TabsTrigger className="w-full" value="sales">Sales</TabsTrigger>
+              <TabsTrigger className="w-full" value="customers">Customers</TabsTrigger>
+              <TabsTrigger className="w-full" value="staff">Staff</TabsTrigger>
             </TabsList>
 
             {/* Overview Tab */}
