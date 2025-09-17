@@ -251,7 +251,7 @@ export default function Inventory() {
       </div>
 
       <Tabs defaultValue="products" className="space-y-6">
-        <TabsList>
+        <TabsList className="grid grid-cols-3 sm:grid-cols-3 gap-2">
           <TabsTrigger value="products">All Products</TabsTrigger>
           <TabsTrigger value="lowstock">Low Stock ({lowStockCount})</TabsTrigger>
           <TabsTrigger value="outofstock">Out of Stock ({outOfStockCount})</TabsTrigger>
