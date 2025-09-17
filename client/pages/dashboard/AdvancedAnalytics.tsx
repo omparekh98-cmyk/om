@@ -389,7 +389,7 @@ const AdvancedAnalytics: React.FC = () => {
 
       {/* Main Analytics Tabs */}
       <Tabs defaultValue="revenue" className="w-full">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 gap-2">
           <TabsTrigger value="revenue">Revenue & Sales</TabsTrigger>
           <TabsTrigger value="ebitda">EBITDA & PAT</TabsTrigger>
           <TabsTrigger value="assets">Assets</TabsTrigger>

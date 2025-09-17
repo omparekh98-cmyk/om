@@ -1353,7 +1353,7 @@ const CRM: React.FC = () => {
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
               <TabsTrigger value="customers">Customers ({filteredCustomers.length})</TabsTrigger>
               <TabsTrigger value="reminders">
                 Reminders ({reminders.filter(r => r.status === 'pending').length})

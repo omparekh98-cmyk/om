@@ -380,7 +380,7 @@ export default function BookingScheduling() {
             <CardDescription>View and manage today's appointments</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto scrollbar-thin">
               <div className="min-w-[800px]">
                 {/* Header */}
                 <div className="grid grid-cols-4 gap-4 mb-4">

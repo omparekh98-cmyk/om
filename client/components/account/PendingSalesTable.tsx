@@ -33,7 +33,7 @@ export default function PendingSalesTable({ onChanged }: { onChanged?: ()=>void 
       {pending.length === 0 ? (
         <div className="text-sm text-gray-500 py-4">No receivables pending.</div>
       ) : (
-        <div className="overflow-x-auto border rounded">
+        <div className="overflow-x-auto scrollbar-thin border rounded">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50">

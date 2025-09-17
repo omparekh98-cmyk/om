@@ -429,7 +429,7 @@ const InvoiceGenerator: React.FC = () => {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue={isCreating ? "create" : "list"} className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-2 gap-2">
               <TabsTrigger value="list" onClick={() => setIsCreating(false)}>Invoice List</TabsTrigger>
               <TabsTrigger value="create" onClick={() => setIsCreating(true)}>Create Invoice</TabsTrigger>
             </TabsList>

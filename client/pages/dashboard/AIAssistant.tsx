@@ -307,7 +307,7 @@ const AIAssistant: React.FC = () => {
         </Card>
       ) : (
         <Tabs defaultValue="chat" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 gap-2">
             <TabsTrigger value="chat">Chat Assistant</TabsTrigger>
             <TabsTrigger value="insights">Business Insights</TabsTrigger>
             <TabsTrigger value="suggestions">Smart Suggestions</TabsTrigger>

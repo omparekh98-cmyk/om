@@ -563,7 +563,7 @@ export default function CommissionManagement() {
               <CardTitle>Commission Summary by Staff</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto scrollbar-thin">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b">

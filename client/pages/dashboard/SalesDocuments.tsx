@@ -286,7 +286,7 @@ const SalesDocuments: React.FC = () => {
         </div>
 
         <Tabs defaultValue="invoices" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-2 gap-2">
             <TabsTrigger value="invoices">Invoices ({invoices.length})</TabsTrigger>
             <TabsTrigger value="drafts">Drafts ({drafts.length})</TabsTrigger>
           </TabsList>

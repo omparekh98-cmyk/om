@@ -515,19 +515,19 @@ export default function Dashboard() {
               <h2 className="text-xl font-semibold text-gray-900 mb-4">
                 {getBusinessTypeConfig(business.type).name} Features
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 {getBusinessModules(business.type, user.role).slice(0, 6).map((module) => {
                   const IconComponent = getIconComponent(module.icon);
                   return (
                     <Link key={module.id} to={module.path}>
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
                             <div className={`w-12 h-12 bg-gradient-to-br from-${getBusinessTypeConfig(business.type).primaryColor}-100 to-${getBusinessTypeConfig(business.type).primaryColor}-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform`}>
                               <IconComponent className={`w-6 h-6 text-${getBusinessTypeConfig(business.type).primaryColor}-600`} />
                             </div>
                             <div>
-                              <CardTitle className={`text-lg group-hover:text-${getBusinessTypeConfig(business.type).primaryColor}-600 transition-colors`}>
+                              <CardTitle className={`text-lg group-hover:text-${getBusinessTypeConfig(business.type).primaryColor}-600 transition-colors truncate`}>
                                 {module.title}
                               </CardTitle>
                               <CardDescription className="text-sm">
@@ -548,7 +548,7 @@ export default function Dashboard() {
               <div className="mb-8">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Manufacturing</h2>
                 <Tabs defaultValue="production" className="w-full">
-                  <TabsList className="grid grid-cols-2 w-full">
+                  <TabsList className="grid grid-cols-2 w-full gap-2">
                     <TabsTrigger value="production">Production</TabsTrigger>
                     <TabsTrigger value="recipe">Recipe</TabsTrigger>
                   </TabsList>
@@ -593,7 +593,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {permissions.hasPermission('manage_team') && (
                     <Link to="/dashboard/staff">
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
                             <div className="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -614,7 +614,7 @@ export default function Dashboard() {
                   )}
 
                   <Link to="/dashboard/staff/attendance">
-                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                       <CardHeader>
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -635,7 +635,7 @@ export default function Dashboard() {
 
                   {permissions.hasPermission('performanceDashboard') && (
                     <Link to="/dashboard/staff/leaderboard">
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
                             <div className="w-12 h-12 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -656,7 +656,7 @@ export default function Dashboard() {
                   )}
 
                   <Link to="/dashboard/chat">
-                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                       <CardHeader>
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -682,12 +682,12 @@ export default function Dashboard() {
             {dashboardConfig && (
               <div className="mb-8">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                   {dashboardConfig.quickActions.map((module) => {
                     const IconComponent = getIconComponent(module.icon);
                     return (
                       <Link key={module.id} to={module.path}>
-                        <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                        <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                           <CardHeader>
                             <div className="flex items-center space-x-3">
                               <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">

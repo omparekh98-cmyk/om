@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { authService } from '@/lib/auth-service';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -57,9 +59,9 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 pb-24">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
           <BackButton className="mb-4" />
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
@@ -112,10 +114,10 @@ export default function SettingsPage() {
               <CardDescription>Update your business details and contact information</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="businessName">Business Name</Label>
-                  <Input id="businessName" defaultValue="Tech Solutions Pvt Ltd" />
+                  <Input id="businessName" defaultValue={authService.getBusinessData()?.name || ""} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="businessType">Business Type</Label>
@@ -134,7 +136,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="ownerName">Owner Name</Label>
-                  <Input id="ownerName" defaultValue="Rajesh Kumar" />
+                  <Input id="ownerName" defaultValue={authService.getCurrentUser()?.name || ""} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="gstNumber">GST Number</Label>
@@ -142,12 +144,25 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue="rajesh@techsolutions.com" />
+                  <Input id="email" type="email" defaultValue={authService.getCurrentUser()?.email || ""} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" type="tel" defaultValue="+91 98765 43210" />
+                  <Input id="phone" type="tel" defaultValue={authService.getBusinessData()?.phone || ""} />
                 </div>
+              </div>
+
+              {/* New: Business Number */}
+              <div className="space-y-2">
+                <Label htmlFor="businessNumber">Business Number</Label>
+                <Input id="businessNumber" type="tel" required pattern="^[+0-9]{7,15}$" placeholder="e.g. +91 9876543210" />
+                <p className="text-xs text-gray-500">7–15 digits, numbers and optional + only.</p>
+              </div>
+
+              {/* New: Business Address */}
+              <div className="space-y-2">
+                <Label htmlFor="businessAddress">Business Address</Label>
+                <Textarea id="businessAddress" required placeholder="Street, City, State, PIN" />
               </div>
             </CardContent>
           </Card>
@@ -204,8 +219,8 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* AI Assistant Configuration */}
-          <Card>
+          {/* AI Assistant Configuration (hidden) */}
+          <Card className="hidden">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Key className="w-5 h-5" />
@@ -234,8 +249,8 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* WhatsApp Integration */}
-          <WhatsAppConfig />
+          {/* WhatsApp Integration (hidden) */}
+          <div className="hidden"><WhatsAppConfig /></div>
 
           {/* Security Settings */}
           <Card>
@@ -276,6 +291,16 @@ export default function SettingsPage() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Sticky Save Bar (mobile) */}
+        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden px-4 pb-[env(safe-area-inset-bottom)] pt-2 bg-white/95 backdrop-blur border-t shadow-lg">
+          <div className="flex gap-2">
+            <Button onClick={handleSave} disabled={isSaving} className="flex-1 bg-blue-600 hover:bg-blue-700">
+              {isSaving ? <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div> : <Save className="w-4 h-4 mr-2" />}
+              Save Changes
+            </Button>
+          </div>
         </div>
 
         {/* Sidebar Settings */}

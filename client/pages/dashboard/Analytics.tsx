@@ -181,9 +181,9 @@ export default function Analytics() {
   const recentSales = getRecentSalesData();
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6 pb-20">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
         <div>
           <BackButton className="mb-4" />
           <h1 className="text-3xl font-bold text-gray-900">Business Analytics</h1>
@@ -292,7 +292,7 @@ export default function Analytics() {
 
       {/* Charts and Detailed Analytics */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-2">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="revenue">Revenue</TabsTrigger>
           <TabsTrigger value="customers">Customers</TabsTrigger>

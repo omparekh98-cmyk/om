@@ -99,7 +99,7 @@ export default function RecipePage() {
           {(recipes || []).length === 0 ? (
             <div className="text-sm text-gray-500">No recipes yet.</div>
           ) : (
-            <div className="overflow-x-auto border rounded">
+            <div className="overflow-x-auto scrollbar-thin border rounded">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-gray-50">
