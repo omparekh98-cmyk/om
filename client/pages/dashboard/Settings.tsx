@@ -61,7 +61,7 @@ export default function SettingsPage() {
   return (
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 pb-24">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
           <BackButton className="mb-4" />
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
