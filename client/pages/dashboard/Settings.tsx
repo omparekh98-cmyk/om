@@ -293,6 +293,16 @@ export default function SettingsPage() {
           </Card>
         </div>
 
+        {/* Sticky Save Bar (mobile) */}
+        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden px-4 pb-[env(safe-area-inset-bottom)] pt-2 bg-white/95 backdrop-blur border-t shadow-lg">
+          <div className="flex gap-2">
+            <Button onClick={handleSave} disabled={isSaving} className="flex-1 bg-blue-600 hover:bg-blue-700">
+              {isSaving ? <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div> : <Save className="w-4 h-4 mr-2" />}
+              Save Changes
+            </Button>
+          </div>
+        </div>
+
         {/* Sidebar Settings */}
         <div className="space-y-6">
           {/* Quick Actions */}
