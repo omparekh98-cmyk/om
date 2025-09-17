@@ -249,8 +249,8 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* WhatsApp Integration */}
-          <WhatsAppConfig />
+          {/* WhatsApp Integration (hidden) */}
+          <div className="hidden"><WhatsAppConfig /></div>
 
           {/* Security Settings */}
           <Card>
