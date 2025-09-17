@@ -117,7 +117,7 @@ export default function SettingsPage() {
               <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="businessName">Business Name</Label>
-                  <Input id="businessName" defaultValue="Tech Solutions Pvt Ltd" />
+                  <Input id="businessName" defaultValue={authService.getBusinessData()?.name || ""} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="businessType">Business Type</Label>
@@ -136,7 +136,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="ownerName">Owner Name</Label>
-                  <Input id="ownerName" defaultValue="Rajesh Kumar" />
+                  <Input id="ownerName" defaultValue={authService.getCurrentUser()?.name || ""} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="gstNumber">GST Number</Label>
@@ -144,11 +144,11 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue="rajesh@techsolutions.com" />
+                  <Input id="email" type="email" defaultValue={authService.getCurrentUser()?.email || ""} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" type="tel" defaultValue="+91 98765 43210" />
+                  <Input id="phone" type="tel" defaultValue={authService.getBusinessData()?.phone || ""} />
                 </div>
               </div>
             </CardContent>
