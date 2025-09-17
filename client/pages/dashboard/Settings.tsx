@@ -219,8 +219,8 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* AI Assistant Configuration */}
-          <Card>
+          {/* AI Assistant Configuration (hidden) */}
+          <Card className="hidden">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Key className="w-5 h-5" />
