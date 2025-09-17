@@ -113,9 +113,9 @@ export default function Inventory() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 pb-20">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
           <BackButton className="mb-4" />
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
@@ -129,7 +129,7 @@ export default function Inventory() {
           </p>
         </div>
         
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Button variant="outline" onClick={() => window.location.href = '/dashboard/inventory-batches'}>
             <Calendar className="w-4 h-4 mr-2" />
             Batch Tracking
@@ -295,7 +295,7 @@ export default function Inventory() {
               {/* Products List */}
               <div className="space-y-4">
                 {filteredProducts.map((product) => (
-                  <div key={product.id} className="flex items-center justify-between p-4 rounded-lg border">
+                  <div key={product.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-lg border">
                     <div className="flex items-center gap-4">
                       <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
                         product.status === 'out_of_stock' ? 'bg-red-100 text-red-600' :
@@ -350,6 +350,18 @@ export default function Inventory() {
             </CardContent>
           </Card>
         </TabsContent>
+
+        {/* Sticky mobile action bar */}
+        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden px-4 pb-[env(safe-area-inset-bottom)] pt-2 bg-white/95 backdrop-blur border-t shadow-lg">
+          <div className="flex gap-2">
+            <Button className="flex-1">
+              <Plus className="w-4 h-4 mr-2" /> Add Product
+            </Button>
+            <Button variant="outline" className="flex-1" onClick={() => (window.location.href = '/dashboard/inventory-batches')}>
+              <Calendar className="w-4 h-4 mr-2" /> Batches
+            </Button>
+          </div>
+        </div>
 
         {/* Low Stock Tab */}
         <TabsContent value="lowstock">
