@@ -151,6 +151,19 @@ export default function SettingsPage() {
                   <Input id="phone" type="tel" defaultValue={authService.getBusinessData()?.phone || ""} />
                 </div>
               </div>
+
+              {/* New: Business Number */}
+              <div className="space-y-2">
+                <Label htmlFor="businessNumber">Business Number</Label>
+                <Input id="businessNumber" type="tel" required pattern="^[+0-9]{7,15}$" placeholder="e.g. +91 9876543210" />
+                <p className="text-xs text-gray-500">7–15 digits, numbers and optional + only.</p>
+              </div>
+
+              {/* New: Business Address */}
+              <div className="space-y-2">
+                <Label htmlFor="businessAddress">Business Address</Label>
+                <Textarea id="businessAddress" required placeholder="Street, City, State, PIN" />
+              </div>
             </CardContent>
           </Card>
 
