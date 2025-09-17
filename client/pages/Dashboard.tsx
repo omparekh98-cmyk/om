@@ -520,7 +520,7 @@ export default function Dashboard() {
                   const IconComponent = getIconComponent(module.icon);
                   return (
                     <Link key={module.id} to={module.path}>
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
                             <div className={`w-12 h-12 bg-gradient-to-br from-${getBusinessTypeConfig(business.type).primaryColor}-100 to-${getBusinessTypeConfig(business.type).primaryColor}-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform`}>
@@ -593,7 +593,7 @@ export default function Dashboard() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {permissions.hasPermission('manage_team') && (
                     <Link to="/dashboard/staff">
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
                             <div className="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -614,7 +614,7 @@ export default function Dashboard() {
                   )}
 
                   <Link to="/dashboard/staff/attendance">
-                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                       <CardHeader>
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -635,7 +635,7 @@ export default function Dashboard() {
 
                   {permissions.hasPermission('performanceDashboard') && (
                     <Link to="/dashboard/staff/leaderboard">
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
                             <div className="w-12 h-12 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -656,7 +656,7 @@ export default function Dashboard() {
                   )}
 
                   <Link to="/dashboard/chat">
-                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                       <CardHeader>
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -687,7 +687,7 @@ export default function Dashboard() {
                     const IconComponent = getIconComponent(module.icon);
                     return (
                       <Link key={module.id} to={module.path}>
-                        <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md">
+                        <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                           <CardHeader>
                             <div className="flex items-center space-x-3">
                               <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
